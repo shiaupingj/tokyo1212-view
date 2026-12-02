@@ -152,9 +152,14 @@ a { color: var(--accent); }
 .leg .rail { justify-self: center; width: 4px; height: 100%; min-height: 32px; border-radius: 2px; background: var(--line); }
 .leg .rail.train { background: var(--legc, var(--muted)); }
 .leg .txt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
-.ride { padding: 8px 10px; border-radius: 10px; background: var(--bg); font-size: 16px; }
-.ride .txt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
-.ride .mins { font-family: var(--font-num); font-weight: 700; font-size: 18px; }
+.ride { padding: 12px 14px; border-radius: 12px; background: var(--bg); font-size: 16px; }
+.ride .txt { display: grid; gap: 8px; min-width: 0; }
+.ride .lines { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.ride .how { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-width: 0; overflow-wrap: anywhere; }
+.ride .marker { font-size: 17px; }
+.ride .marker i { width: 34px; height: 34px; font-size: 15px; }
+.ride .marker.walk i { border-color: var(--muted); font-family: var(--font-body); font-size: 14px; }
+.ride .mins { font-family: var(--font-num); font-weight: 700; font-size: 19px; }
 .leg .mins { font-family: var(--font-num); font-weight: 700; font-size: 18px; }
 .marker {
   display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 15px;
@@ -299,9 +304,14 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
 .hello { margin-top: 10px; font-size: 16px; color: var(--muted); }
 .person.me { border: 2px solid var(--accent); }
 .settle li.me { outline: 2px solid var(--accent); }
-.ride { padding: 8px 10px; border-radius: 10px; background: var(--bg); font-size: 16px; }
-.ride .txt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
-.ride .mins { font-family: var(--font-num); font-weight: 700; font-size: 18px; }
+.ride { padding: 12px 14px; border-radius: 12px; background: var(--bg); font-size: 16px; }
+.ride .txt { display: grid; gap: 8px; min-width: 0; }
+.ride .lines { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.ride .how { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-width: 0; overflow-wrap: anywhere; }
+.ride .marker { font-size: 17px; }
+.ride .marker i { width: 34px; height: 34px; font-size: 15px; }
+.ride .marker.walk i { border-color: var(--muted); font-family: var(--font-body); font-size: 14px; }
+.ride .mins { font-family: var(--font-num); font-weight: 700; font-size: 19px; }
 </style>
 
 <div class="wrap">
@@ -467,7 +477,6 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
     if (day.date === t) { nextIdx = stops.findIndex((s) => clock(s) && str(s.time) >= hhmm); if (nextIdx === -1 && !stops.some(clock)) nextIdx = 0; }
     const items = [];
     stops.forEach((s, i) => {
-      if (i > 0 && s.leg) items.push(renderLeg(s.leg));
       const cls = ["stop"];
       if (day.date === t && (nextIdx === -1 || i < nextIdx)) cls.push("past");
       if (i === nextIdx) cls.push("next");
@@ -477,7 +486,7 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
         h("div", { class: "body" },
           h("span", { class: "kind", text: KIND[s.kind] || KIND.other }),
           h("h3", { text: str(s.name) }),
-          ...(Array.isArray(s.rides) ? s.rides : []).map((r) => h("div", { class: "ride" }, legText(r))),
+          ...[s.leg, ...(Array.isArray(s.rides) ? s.rides : [])].filter(Boolean).map((r) => h("div", { class: "ride" }, legText(r))),
           s.note ? h("p", { class: "note", text: str(s.note) }) : null,
           (mapQ || jp) ? h("div", { class: "actions" },
             mapQ ? h("a", { class: "btn", href: safeHttps(s.map) || mapsUrl(mapQ), target: "_blank", rel: "noopener" }, "地圖") : null,
@@ -495,14 +504,16 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
   function legText(leg) {
     const mins = Number(leg.min) || 0;
     const lines = Array.isArray(leg.lines) ? leg.lines : [];
+    const marks = lines.length ? lines.map((l) => {
+      const m = h("span", { class: "marker" }, h("i", { text: str(l.code).slice(0, 2) || "·" }), str(l.name));
+      const c = safeColor(l.color); if (c) m.style.setProperty("--legc", c);
+      return m;
+    }) : [h("span", { class: "marker walk" }, h("i", { text: "步" }), "步行")];
     return h("div", { class: "txt" },
-      ...(lines.length ? lines.map((l) => {
-        const m = h("span", { class: "marker" }, h("i", { text: str(l.code).slice(0, 2) || "·" }), str(l.name));
-        const c = safeColor(l.color); if (c) m.style.setProperty("--legc", c);
-        return m;
-      }) : [h("span", { class: "marker", text: "步行" })]),
-      leg.text ? h("span", { class: "muted", text: str(leg.text) }) : null,
-      mins ? h("span", { class: "mins", text: `${mins} 分` }) : null);
+      h("div", { class: "lines" }, ...marks),
+      (leg.text || mins) ? h("div", { class: "how" },
+        leg.text ? h("span", { class: "muted", text: str(leg.text) }) : null,
+        mins ? h("span", { class: "mins", text: `${mins} 分` }) : null) : null);
   }
   function openShow(text) {
     $("show-text").textContent = text; $("show").hidden = false;

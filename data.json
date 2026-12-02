@@ -40,15 +40,19 @@
         {
          "name": "成田 SKY ACCESS",
          "code": "KS",
-         "color": "#F08300"
+         "color": "#F08300",
+         "from": "成田機場 T2",
+         "to": "押上"
         },
         {
          "name": "都營淺草線",
          "code": "A",
-         "color": "#E85298"
+         "color": "#E85298",
+         "from": "押上",
+         "to": "五反田"
         }
        ],
-       "text": "Access 特急直達 → 五反田 A05",
+       "text": "Access 特急直通，不用下車",
        "min": 100,
        "walk": null,
        "from": "空港第2ビル駅",
@@ -59,15 +63,19 @@
         {
          "name": "Skyliner",
          "code": "KS",
-         "color": "#1F4E9C"
+         "color": "#1F4E9C",
+         "from": "成田機場 T2",
+         "to": "日暮里"
         },
         {
          "name": "山手線",
          "code": "JY",
-         "color": "#80C241"
+         "color": "#80C241",
+         "from": "日暮里",
+         "to": "五反田"
         }
        ],
-       "text": "或：日暮里 JY07 轉車 → 五反田 JY23",
+       "text": "另一種走法",
        "min": 90,
        "walk": null,
        "from": "空港第2ビル駅",
@@ -116,15 +124,19 @@
        {
         "name": "山手線",
         "code": "JY",
-        "color": "#80C241"
+        "color": "#80C241",
+        "from": "五反田",
+        "to": "惠比壽"
        },
        {
         "name": "日比谷線",
         "code": "H",
-        "color": "#B5B5AC"
+        "color": "#B5B5AC",
+        "from": "惠比壽",
+        "to": "六本木"
        }
       ],
-      "text": "五反田 JY23 → 惠比壽 JY21 轉車 → 六本木 H04",
+      "text": "",
       "min": 25,
       "walk": 8,
       "from": "五反田駅",
@@ -147,15 +159,19 @@
        {
         "name": "日比谷線",
         "code": "H",
-        "color": "#B5B5AC"
+        "color": "#B5B5AC",
+        "from": "六本木",
+        "to": "八丁堀"
        },
        {
         "name": "京葉線",
         "code": "JE",
-        "color": "#C9252F"
+        "color": "#C9252F",
+        "from": "八丁堀",
+        "to": "幕張豊砂"
        }
       ],
-      "text": "六本木 H04 → 八丁堀 H12 轉京葉線 → 幕張豊砂 JE12",
+      "text": "",
       "min": 60,
       "walk": 10,
       "from": "21_21 DESIGN SIGHT",
@@ -175,15 +191,19 @@
        {
         "name": "京葉線",
         "code": "JE",
-        "color": "#C9252F"
+        "color": "#C9252F",
+        "from": "幕張豊砂",
+        "to": "東京"
        },
        {
         "name": "山手線",
         "code": "JY",
-        "color": "#80C241"
+        "color": "#80C241",
+        "from": "東京",
+        "to": "五反田"
        }
       ],
-      "text": "幕張豊砂 JE12 → 東京 JE01 轉山手線 → 五反田 JY23",
+      "text": "東京站轉乘要走約 10 分",
       "min": 60,
       "walk": null,
       "from": "幕張豊砂駅",
@@ -221,15 +241,19 @@
        {
         "name": "山手線",
         "code": "JY",
-        "color": "#80C241"
+        "color": "#80C241",
+        "from": "五反田",
+        "to": "東京"
        },
        {
         "name": "京葉線",
         "code": "JE",
-        "color": "#C9252F"
+        "color": "#C9252F",
+        "from": "東京",
+        "to": "舞濱"
        }
       ],
-      "text": "五反田 → 東京 轉京葉線 → 舞濱 JE07（東京站轉乘要走約 10 分）",
+      "text": "東京站轉乘要走約 10 分",
       "min": 50,
       "walk": 5,
       "from": "五反田駅",
@@ -249,15 +273,19 @@
        {
         "name": "京葉線",
         "code": "JE",
-        "color": "#C9252F"
+        "color": "#C9252F",
+        "from": "舞濱",
+        "to": "東京"
        },
        {
         "name": "山手線",
         "code": "JY",
-        "color": "#80C241"
+        "color": "#80C241",
+        "from": "東京",
+        "to": "五反田"
        }
       ],
-      "text": "舞濱 JE07 → 東京 JE01 轉山手線 → 五反田 JY23（東京站轉乘要走約 10 分）",
+      "text": "東京站轉乘要走約 10 分",
       "min": 50,
       "walk": null,
       "from": "舞浜駅",
@@ -295,15 +323,19 @@
        {
         "name": "山手線",
         "code": "JY",
-        "color": "#80C241"
+        "color": "#80C241",
+        "from": "五反田",
+        "to": "澀谷"
        },
        {
         "name": "銀座線",
         "code": "G",
-        "color": "#FF9500"
+        "color": "#FF9500",
+        "from": "澀谷",
+        "to": "表參道"
        }
       ],
-      "text": "五反田 → 澀谷 轉銀座線 → 表參道 G02",
+      "text": "",
       "min": 30,
       "walk": 8,
       "from": "五反田駅",
@@ -325,15 +357,19 @@
        {
         "name": "銀座線",
         "code": "G",
-        "color": "#FF9500"
+        "color": "#FF9500",
+        "from": "表參道",
+        "to": "青山一丁目"
        },
        {
         "name": "大江戶線",
         "code": "E",
-        "color": "#B6007A"
+        "color": "#B6007A",
+        "from": "青山一丁目",
+        "to": "六本木"
        }
       ],
-      "text": "表參道 G02 → 青山一丁目 轉大江戶線 → 六本木 E23",
+      "text": "",
       "min": 15,
       "walk": 5,
       "from": "根津美術館",
@@ -353,15 +389,19 @@
        {
         "name": "日比谷線",
         "code": "H",
-        "color": "#B5B5AC"
+        "color": "#B5B5AC",
+        "from": "六本木",
+        "to": "惠比壽"
        },
        {
         "name": "山手線",
         "code": "JY",
-        "color": "#80C241"
+        "color": "#80C241",
+        "from": "惠比壽",
+        "to": "五反田"
        }
       ],
-      "text": "六本木 H04 → 惠比壽 H02 轉山手線 → 五反田 JY23",
+      "text": "",
       "min": 20,
       "walk": null,
       "from": "六本木駅",
@@ -400,15 +440,19 @@
         {
          "name": "都營淺草線",
          "code": "A",
-         "color": "#E85298"
+         "color": "#E85298",
+         "from": "五反田",
+         "to": "押上"
         },
         {
          "name": "成田 SKY ACCESS",
          "code": "KS",
-         "color": "#F08300"
+         "color": "#F08300",
+         "from": "押上",
+         "to": "成田機場 T2"
         }
        ],
-       "text": "五反田 A05 → Access 特急直達成田機場",
+       "text": "Access 特急直通，不用下車",
        "min": 100,
        "walk": null,
        "from": "五反田駅",

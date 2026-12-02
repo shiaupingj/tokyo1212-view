@@ -380,6 +380,10 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
 .phr-zh { min-width: 0; overflow-wrap: anywhere; }
 .phr .ph { padding: 0 14px 14px 52px; }
 @media (prefers-reduced-motion: reduce) { .phr > summary::after { transition: none; } }
+.a-lines { display: grid; gap: 4px; min-width: 0; }
+.a-lines p { margin: 0; overflow-wrap: anywhere; }
+.a-lines p.a-pt { margin-top: 8px; font-weight: 700; }
+.a-lines p.a-pt:first-child { margin-top: 0; }
 
 /*MAP:END*/
 </style>
@@ -409,7 +413,7 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
       <h2 class="date" id="today-h">—</h2>
       <p class="area" id="day-area"></p>
       <!--MAP:BEGIN--><div class="mode" role="group" aria-label="顯示方式"><button type="button" class="mode-b" id="mode-list" aria-pressed="true" aria-label="列表" title="列表"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg></button><button type="button" class="mode-b" id="mode-map" aria-pressed="false" aria-label="地圖" title="地圖"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.2v13.8l6-2.2 6 2.2 6-2.2V4l-6 2.2L9 4zM9 4v13.8M15 6.2V20"/></svg></button></div><!--MAP:END-->
-                                  </div>
+                                              </div>
     <div class="days" id="day-chips" role="group" aria-label="選擇哪一天"></div>
                                                             <ol class="route" id="route"></ol>
     <!--MAP:BEGIN--><div id="mapwrap" hidden>
@@ -419,7 +423,7 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
       <p class="empty-state" id="map-empty" hidden>這一天的地點還沒有座標。</p>
       <a class="btn" id="map-gmaps" target="_blank" rel="noopener" hidden>在 Google 地圖開整天路線</a>
     </div><!--MAP:END-->
-                                                                              </section>
+                                                                                      </section>
 
   <section class="page" id="page-split" hidden aria-labelledby="split-h">
     <div class="section-h" style="margin-top:12px"><h2 id="split-h">分帳</h2><span class="muted" style="font-size:14px">單位：日圓 · 唯讀</span></div>
@@ -442,7 +446,7 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
     <ul class="qa" id="qa"></ul>
     <div class="empty-state" id="qa-empty" hidden>還沒有問答。</div>
     <!--MAP:BEGIN--><div id="phrases-wrap" hidden><div class="section-h"><h2>旅遊用句</h2><span class="muted" style="font-size:14px">點中文看日文</span></div><ul class="phrases" id="phrases"></ul></div><!--MAP:END-->
-                              </section>
+                                      </section>
 </div>
 
 <nav class="tabs" aria-label="頁面">
@@ -628,12 +632,19 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
   }
   // 旅遊問答 lists only free Q&A; the phrases get their own section under it.
   function sortQa(list) {
-    return list.filter((x) => x.kind !== "phrase").sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+    // In the order they were written, so related answers read top to bottom.
+    return list.filter((x) => x.kind !== "phrase").sort((a, b) => (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0));
+  }
+  // Answers keep their line breaks; a line that starts a numbered point ("1.", "Step 2｜") is bold.
+  const POINT = /^\s*(\d+[.、．)]|step\s*\d+|[①-⑩])/i;
+  function answerLines(a) {
+    const lines = str(a).split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    return h("div", { class: "a-lines" }, ...lines.map((l) => h("p", { class: POINT.test(l) ? "a-pt" : "", text: l })));
   }
   function qaItem(x) {
     return h("li", null,
       h("div", { class: "q" }, h("span", { text: str(x.q) })),
-      h("div", { class: "a" }, h("span", { class: x.a ? "" : "muted", text: str(x.a) || "還沒有答案" })),
+      h("div", { class: "a" }, x.a ? answerLines(x.a) : h("span", { class: "muted", text: "還沒有答案" })),
       x.date ? h("div", { class: "meta", text: mdw(x.date) }) : null);
   }
   // 旅遊用句: Chinese first; tap to expand Japanese, romaji and the play buttons.

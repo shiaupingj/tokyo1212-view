@@ -382,10 +382,7 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
   </section>
 
   <section class="page" id="page-moments" hidden aria-labelledby="mom-h">
-    <div class="section-h" style="margin-top:12px"><h2 id="mom-h">照片</h2><span class="muted num" id="photo-count" style="font-size:15px"></span></div>
-    <div class="grid" id="photos"></div>
-    <div class="empty-state" id="photos-empty" hidden>還沒有照片。把照片傳給 shiau，挑過之後會放上來。</div>
-    <div class="section-h"><h2>問答</h2><span class="muted num" id="qa-count" style="font-size:15px"></span></div>
+    <div class="section-h" style="margin-top:12px"><h2 id="mom-h">旅遊問答</h2><span class="muted num" id="qa-count" style="font-size:15px"></span></div>
     <ul class="qa" id="qa"></ul>
     <div class="empty-state" id="qa-empty" hidden>還沒有問答。</div>
   </section>
@@ -402,8 +399,8 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
       分帳
     </a>
     <a href="#moments" data-route="moments">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2.5"/><path d="M8 6l1.5-2.5h5L16 6"/><circle cx="12" cy="13" r="3.5"/></svg>
-      旅遊剪影
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-5 4v-4H4z"/><path d="M9.5 9.2a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.3"/><path d="M12 15.2h.01"/></svg>
+      旅遊問答
     </a>
   </div>
 </nav>
@@ -691,17 +688,6 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
 
   // ---------- moments ----------
   function renderMoments() {
-    const ms = [...D.moments].sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
-    $("photo-count").textContent = ms.length ? `${ms.length} 張` : "";
-    $("photos-empty").hidden = ms.length > 0;
-    $("photos").replaceChildren(...ms.map((m) => {
-      const src = /^photos\/[\w.-]+\.(jpe?g|png|webp)$/i.test(str(m.src)) ? m.src : null;
-      const ph = src ? h("img", { class: "ph", src, alt: str(m.caption) || str(m.place) || "旅遊照片", loading: "lazy" }) : h("div", { class: "ph empty", text: "照片待補" });
-      return h("figure", { class: "shot", style: "margin:0" }, ph,
-        h("figcaption", { class: "cap" },
-          h("b", { text: str(m.caption) || str(m.place) || "—" }),
-          h("span", { text: [str(m.place), m.date ? mdw(m.date) : ""].filter(Boolean).join(" · ") })));
-    }));
     const qs = [...D.qa].sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
     $("qa-count").textContent = qs.length ? `${qs.length} 則` : "";
     $("qa-empty").hidden = qs.length > 0;

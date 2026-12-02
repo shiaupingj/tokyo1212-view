@@ -311,6 +311,11 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
 .pin span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--accent); border: 3px solid var(--surface); box-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
 .pin i { transform: rotate(45deg); font-style: normal; color: var(--on-accent); font-family: var(--font-num); font-weight: 700; font-size: 15px; }
 .leaflet-container { font-family: var(--font-body); }
+.gmaps-big { min-height: 56px; font-size: 18px; border-radius: 14px; }
+#mapwrap.no-tiles .gmaps-big { order: -1; }
+#mapwrap.no-tiles .map-cards { flex-direction: column; align-items: stretch; overflow: visible; }
+#mapwrap.no-tiles .mc { max-width: none; text-decoration: none; }
+#mapwrap.no-tiles .mc-gap { align-self: flex-start; padding: 2px 0 2px 46px; }
 
 .ride { position: relative; display: block; padding: 12px 14px; border-radius: 12px; background: var(--bg); color: var(--ink); font-size: 16px; text-decoration: none; }
 .ride.go { padding-bottom: 34px; }
@@ -393,7 +398,7 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
       <h2 class="date" id="today-h">—</h2>
       <p class="area" id="day-area"></p>
       <!--MAP:BEGIN--><div class="mode" role="group" aria-label="顯示方式"><button type="button" class="mode-b" id="mode-list" aria-pressed="true" aria-label="列表" title="列表"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg></button><button type="button" class="mode-b" id="mode-map" aria-pressed="false" aria-label="地圖" title="地圖"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.2v13.8l6-2.2 6 2.2 6-2.2V4l-6 2.2L9 4zM9 4v13.8M15 6.2V20"/></svg></button></div><!--MAP:END-->
-          </div>
+                      </div>
     <div class="days" id="day-chips" role="group" aria-label="選擇哪一天"></div>
                                                             <ol class="route" id="route"></ol>
     <!--MAP:BEGIN--><div id="mapwrap" hidden>
@@ -403,7 +408,7 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
       <p class="empty-state" id="map-empty" hidden>這一天的地點還沒有座標。</p>
       <a class="btn" id="map-gmaps" target="_blank" rel="noopener" hidden>在 Google 地圖開整天路線</a>
     </div><!--MAP:END-->
-                                                              </section>
+                                                                      </section>
 
   <section class="page" id="page-split" hidden aria-labelledby="split-h">
     <div class="section-h" style="margin-top:12px"><h2 id="split-h">分帳</h2><span class="muted" style="font-size:14px">單位：日圓 · 唯讀</span></div>
@@ -426,7 +431,7 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
     <ul class="qa" id="qa"></ul>
     <div class="empty-state" id="qa-empty" hidden>還沒有問答。</div>
     <!--MAP:BEGIN--><div id="phrases-wrap" hidden><div class="section-h"><h2>旅遊用句</h2><span class="muted" style="font-size:14px">點中文看日文</span></div><ul class="phrases" id="phrases"></ul></div><!--MAP:END-->
-              </section>
+                      </section>
 </div>
 
 <nav class="tabs" aria-label="頁面">
@@ -647,6 +652,8 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
   // stop strip under the map (transit minutes between stops). Tiles come from OpenStreetMap;
   // where the host blocks them (claude.ai), only the pins and line show and a note says why.
   const VIEW_GROUP = 2;
+  // claude.ai blocks outside map images, so the private page opens Google Maps instead of drawing tiles.
+  const NO_TILES = false;
   const MAP_KEY = "tokyo-view-mode";
   const MapView = (() => {
     let map = null, layer = null, tilesFailed = false, current = [];
@@ -681,9 +688,11 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
       const cards = [];
       pts.forEach((s, i) => {
         if (i > 0) { const m = minsOf(s); cards.push(h("div", { class: "mc-gap", text: m ? `${m} 分` : "→" })); }
-        cards.push(h("button", { class: "mc", type: "button", "data-i": i, onclick: () => focus(i, true) },
-          h("span", { class: "mc-n", text: String(i + 1) }),
-          h("span", { class: "mc-t" }, h("b", { text: str(s.name) }), h("small", { text: str(s.time) }))));
+        const inner = [h("span", { class: "mc-n", text: String(i + 1) }),
+          h("span", { class: "mc-t" }, h("b", { text: str(s.name) }), h("small", { text: str(s.time) }))];
+        cards.push(NO_TILES
+          ? h("a", { class: "mc", "data-i": i, href: safeHttps(s.map) || mapsUrl(str(s.jp) || `${Number(s.ll[0])},${Number(s.ll[1])}`), target: "_blank", rel: "noopener" }, ...inner)
+          : h("button", { class: "mc", type: "button", "data-i": i, onclick: () => focus(i, true) }, ...inner));
       });
       $("map-cards").replaceChildren(...cards);
       $("map-empty").hidden = pts.length > 0;
@@ -694,6 +703,14 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
         g.href = "https://www.google.com/maps/dir/?api=1&origin=" + f(pts[0]) + "&destination=" + f(pts[pts.length - 1]) + (mid ? "&waypoints=" + encodeURIComponent(mid) : "");
         g.hidden = false;
       } else g.hidden = true;
+      if (NO_TILES) {
+        $("map").hidden = true;
+        $("map-note").hidden = true;
+        g.className = "btn primary gmaps-big";
+        g.textContent = pts.length >= 2 ? `在 Google 地圖開今天的路線（${pts.length} 站）` : "在 Google 地圖開今天的路線";
+        $("mapwrap").classList.add("no-tiles");
+        return;
+      }
       if (!ensure()) return;
       requestAnimationFrame(() => {
         map.invalidateSize();

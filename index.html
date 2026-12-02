@@ -313,7 +313,7 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
 .ride.go { padding-bottom: 34px; }
 .ride.go:active { background: var(--accent-soft); }
 .ride .txt { display: grid; gap: 8px; min-width: 0; }
-.ride .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ride .chips { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
 .ride .sep { color: var(--muted); font-size: 18px; line-height: 1; padding: 0 1px; }
 .lc { display: inline-flex; align-items: center; gap: 5px; }
 .lc i { font-style: normal; display: inline-grid; place-items: center; width: 28px; height: 28px; background: var(--surface); color: var(--ink); font-family: var(--font-num); font-size: 13px; font-weight: 700; line-height: 1; }
@@ -322,8 +322,7 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
 .lc b { background: var(--lc); color: var(--lt); padding: 3px 9px; border-radius: 7px; font-size: 16px; font-weight: 700; line-height: 1.35; white-space: nowrap; }
 .lc { flex-wrap: wrap; max-width: 100%; min-width: 0; }
 .lc .st { font-size: 15px; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
-.grp { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-width: 0; }
-.ride .chips .mins { margin-left: 4px; }
+.grp { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; min-width: 0; }
 .wc { display: inline-flex; align-items: center; gap: 3px; padding: 3px 9px 3px 6px; border-radius: 7px; background: var(--line); color: var(--ink); font-family: var(--font-num); font-size: 16px; font-weight: 600; }
 .wc svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .wc svg circle { fill: currentColor; stroke: none; }
@@ -361,7 +360,7 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
     </div>
     <div class="days" id="day-chips" role="group" aria-label="選擇哪一天"></div>
     <!--MAP:BEGIN--><div class="mode" role="group" aria-label="顯示方式"><button type="button" class="mode-b" id="mode-list" aria-pressed="true">列表</button><button type="button" class="mode-b" id="mode-map" aria-pressed="false">地圖</button></div><!--MAP:END-->
-                        <ol class="route" id="route"></ol>
+                            <ol class="route" id="route"></ol>
     <!--MAP:BEGIN--><div id="mapwrap" hidden>
       <div id="map" role="region" aria-label="當天路線地圖"></div>
       <p class="map-note" id="map-note" hidden>這裡載入不了背景地圖，只顯示路線點。要看完整地圖，按下面的「在 Google 地圖開整天路線」。</p>
@@ -369,7 +368,7 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
       <p class="empty-state" id="map-empty" hidden>這一天的地點還沒有座標。</p>
       <a class="btn" id="map-gmaps" target="_blank" rel="noopener" hidden>在 Google 地圖開整天路線</a>
     </div><!--MAP:END-->
-                      </section>
+                          </section>
 
   <section class="page" id="page-split" hidden aria-labelledby="split-h">
     <div class="section-h" style="margin-top:12px"><h2 id="split-h">分帳</h2><span class="muted" style="font-size:14px">單位：日圓 · 唯讀</span></div>
@@ -509,13 +508,13 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
     const mins = Number(leg.min) || 0;
     const walk = Number(leg.walk) || 0;
     const lines = Array.isArray(leg.lines) ? leg.lines : [];
-    // Each "›" travels with the chip after it, so a wrapped row never starts with a bare arrow.
-    const chips = [];
-    const add = (el) => chips.push(chips.length ? h("span", { class: "grp" }, h("span", { class: "sep", text: "›" }), el) : el);
-    lines.forEach((l) => add(lineChip(l)));
-    if (walk) add(walkChip(walk));
-    if (!chips.length) chips.push(walkChip(mins || "—"));
-    if (mins && (lines.length || walk)) chips.push(h("span", { class: "mins", text: `共 ${mins} 分` }));
+    // One row per train line (line name followed by where you board and get off), then a last
+    // row with the final walk and the total time. Rows stay readable on a narrow phone.
+    const chips = lines.map(lineChip);
+    const tail = [];
+    if (walk || !lines.length) tail.push(walkChip(walk || mins || "—"));
+    if (mins && (lines.length || walk)) tail.push(h("span", { class: "mins", text: `共 ${mins} 分` }));
+    if (tail.length) chips.push(h("span", { class: "grp" }, ...tail));
     // Station names ride on each line chip; leg.text is only a short reminder (e.g. a long transfer walk).
     const note = str(leg.text);
     return h("div", { class: "txt" },

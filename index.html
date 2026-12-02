@@ -152,14 +152,6 @@ a { color: var(--accent); }
 .leg .rail { justify-self: center; width: 4px; height: 100%; min-height: 32px; border-radius: 2px; background: var(--line); }
 .leg .rail.train { background: var(--legc, var(--muted)); }
 .leg .txt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
-.ride { padding: 12px 14px; border-radius: 12px; background: var(--bg); font-size: 16px; }
-.ride .txt { display: grid; gap: 8px; min-width: 0; }
-.ride .lines { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-.ride .how { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-width: 0; overflow-wrap: anywhere; }
-.ride .marker { font-size: 17px; }
-.ride .marker i { width: 34px; height: 34px; font-size: 15px; }
-.ride .marker.walk i { border-color: var(--muted); font-family: var(--font-body); font-size: 14px; }
-.ride .mins { font-family: var(--font-num); font-weight: 700; font-size: 19px; }
 .leg .mins { font-family: var(--font-num); font-weight: 700; font-size: 18px; }
 .marker {
   display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 15px;
@@ -317,6 +309,24 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
 .pin i { transform: rotate(45deg); font-style: normal; color: var(--on-accent); font-family: var(--font-num); font-weight: 700; font-size: 15px; }
 .leaflet-container { font-family: var(--font-body); }
 
+.ride { position: relative; display: block; padding: 12px 14px; border-radius: 12px; background: var(--bg); color: var(--ink); font-size: 16px; text-decoration: none; }
+.ride.go { padding-bottom: 34px; }
+.ride.go:active { background: var(--accent-soft); }
+.ride .txt { display: grid; gap: 8px; min-width: 0; }
+.ride .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ride .sep { color: var(--muted); font-size: 18px; line-height: 1; padding: 0 1px; }
+.lc { display: inline-flex; align-items: center; gap: 5px; }
+.lc i { font-style: normal; display: inline-grid; place-items: center; width: 28px; height: 28px; background: var(--surface); color: var(--ink); font-family: var(--font-num); font-size: 13px; font-weight: 700; line-height: 1; }
+.lc i.ci { border-radius: 50%; border: 3px solid var(--lc); }
+.lc i.sq { border-radius: 4px; border: 2.5px solid var(--lc); }
+.lc b { background: var(--lc); color: var(--lt); padding: 3px 9px; border-radius: 7px; font-size: 16px; font-weight: 700; line-height: 1.35; white-space: nowrap; }
+.wc { display: inline-flex; align-items: center; gap: 3px; padding: 3px 9px 3px 6px; border-radius: 7px; background: var(--line); color: var(--ink); font-family: var(--font-num); font-size: 16px; font-weight: 600; }
+.wc svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wc svg circle { fill: currentColor; stroke: none; }
+.ride .how { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-width: 0; overflow-wrap: anywhere; }
+.ride .mins { font-family: var(--font-num); font-weight: 700; font-size: 19px; }
+.go-hint { position: absolute; right: 14px; bottom: 10px; font-size: 14px; font-weight: 700; color: var(--accent); }
+
 /*MAP:END*/
 </style>
 
@@ -326,14 +336,6 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
 .hello { margin-top: 10px; font-size: 16px; color: var(--muted); }
 .person.me { border: 2px solid var(--accent); }
 .settle li.me { outline: 2px solid var(--accent); }
-.ride { padding: 12px 14px; border-radius: 12px; background: var(--bg); font-size: 16px; }
-.ride .txt { display: grid; gap: 8px; min-width: 0; }
-.ride .lines { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-.ride .how { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-width: 0; overflow-wrap: anywhere; }
-.ride .marker { font-size: 17px; }
-.ride .marker i { width: 34px; height: 34px; font-size: 15px; }
-.ride .marker.walk i { border-color: var(--muted); font-family: var(--font-body); font-size: 14px; }
-.ride .mins { font-family: var(--font-num); font-weight: 700; font-size: 19px; }
 </style>
 
 <div class="wrap">
@@ -355,7 +357,7 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
     </div>
     <div class="days" id="day-chips" role="group" aria-label="選擇哪一天"></div>
     <!--MAP:BEGIN--><div class="mode" role="group" aria-label="顯示方式"><button type="button" class="mode-b" id="mode-list" aria-pressed="true">列表</button><button type="button" class="mode-b" id="mode-map" aria-pressed="false">地圖</button></div><!--MAP:END-->
-        <ol class="route" id="route"></ol>
+                <ol class="route" id="route"></ol>
     <!--MAP:BEGIN--><div id="mapwrap" hidden>
       <div id="map" role="region" aria-label="當天路線地圖"></div>
       <p class="map-note" id="map-note" hidden>這裡載入不了背景地圖，只顯示路線點。要看完整地圖，按下面的「在 Google 地圖開整天路線」。</p>
@@ -363,7 +365,7 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
       <p class="empty-state" id="map-empty" hidden>這一天的地點還沒有座標。</p>
       <a class="btn" id="map-gmaps" target="_blank" rel="noopener" hidden>在 Google 地圖開整天路線</a>
     </div><!--MAP:END-->
-      </section>
+              </section>
 
   <section class="page" id="page-split" hidden aria-labelledby="split-h">
     <div class="section-h" style="margin-top:12px"><h2 id="split-h">分帳</h2><span class="muted" style="font-size:14px">單位：日圓 · 唯讀</span></div>
@@ -473,6 +475,55 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
   }
 
   // MAP:BEGIN
+  // Transit row in the style of Google Maps: [code] [line pill] › [code] [line pill] › [walk N],
+  // then duration and route. The whole box opens Google Maps transit directions when the
+  // leg names where it starts and ends.
+  const WALK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="4" r="2.2"/><path d="M11 21l1.8-6.2 2.7 2.7V21M8.5 12.5l1.8-4.2 4 1.6 1.7 3M10.3 8.3 7.5 11"/></svg>';
+  function isLight(hex) {
+    let x = hex.slice(1);
+    if (x.length === 3) x = [...x].map((c) => c + c).join("");
+    const n = parseInt(x.slice(0, 6), 16);
+    return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255 > 0.62;
+  }
+  function lineChip(l) {
+    const color = safeColor(l.color) || "#8A8F9E";
+    const code = str(l.code).slice(0, 2) || "·";
+    const square = /^(J|MO)/i.test(code);
+    const el = h("span", { class: "lc" }, h("i", { class: square ? "sq" : "ci", text: code }), h("b", { text: str(l.name) }));
+    el.style.setProperty("--lc", color);
+    el.style.setProperty("--lt", isLight(color) ? "#14172A" : "#FFFFFF");
+    return el;
+  }
+  function walkChip(min) {
+    const el = h("span", { class: "wc", "aria-label": `步行 ${min} 分` });
+    el.innerHTML = WALK_SVG;
+    el.append(String(min));
+    return el;
+  }
+  function legText(leg) {
+    const mins = Number(leg.min) || 0;
+    const walk = Number(leg.walk) || 0;
+    const lines = Array.isArray(leg.lines) ? leg.lines : [];
+    const chips = [];
+    lines.forEach((l, i) => { if (i) chips.push(h("span", { class: "sep", text: "›" })); chips.push(lineChip(l)); });
+    if (walk) { if (chips.length) chips.push(h("span", { class: "sep", text: "›" })); chips.push(walkChip(walk)); }
+    if (!chips.length) chips.push(walkChip(mins || "—"));
+    return h("div", { class: "txt" },
+      h("div", { class: "chips" }, ...chips),
+      h("div", { class: "how" },
+        mins ? h("span", { class: "mins", text: `${mins} 分` }) : null,
+        leg.text ? h("span", { class: "muted", text: str(leg.text) }) : null));
+  }
+  function dirUrl(leg) {
+    if (!leg.from || !leg.to) return null;
+    return "https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=" + encodeURIComponent(str(leg.from)) + "&destination=" + encodeURIComponent(str(leg.to));
+  }
+  function rideBox(leg) {
+    const url = dirUrl(leg);
+    if (!url) return h("div", { class: "ride" }, legText(leg));
+    return h("a", { class: "ride go", href: url, target: "_blank", rel: "noopener", "aria-label": `在 Google 地圖查 ${str(leg.from)} 到 ${str(leg.to)} 的大眾運輸` },
+      legText(leg), h("span", { class: "go-hint", text: "Google 地圖 ›" }));
+  }
   // Map view of the selected day: numbered pins joined by a route line, with a swipeable
   // stop strip under the map (transit minutes between stops). Tiles come from OpenStreetMap;
   // where the host blocks them (claude.ai), only the pins and line show and a note says why.
@@ -590,7 +641,7 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
         h("div", { class: "body" },
           h("span", { class: "kind", text: KIND[s.kind] || KIND.other }),
           h("h3", { text: str(s.name) }),
-          ...[s.leg, ...(Array.isArray(s.rides) ? s.rides : [])].filter(Boolean).map((r) => h("div", { class: "ride" }, legText(r))),
+          ...[s.leg, ...(Array.isArray(s.rides) ? s.rides : [])].filter(Boolean).map((r) => rideBox(r)),
           s.note ? h("p", { class: "note", text: str(s.note) }) : null,
           (mapQ || jp) ? h("div", { class: "actions" },
             mapQ ? h("a", { class: "btn", href: safeHttps(s.map) || mapsUrl(mapQ), target: "_blank", rel: "noopener" }, "地圖") : null,
@@ -604,20 +655,6 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
     const li = h("li", { class: "leg" }, h("span", { class: "rail" + (lines.length ? " train" : "") }), legText(leg));
     if (color) li.style.setProperty("--legc", color);
     return li;
-  }
-  function legText(leg) {
-    const mins = Number(leg.min) || 0;
-    const lines = Array.isArray(leg.lines) ? leg.lines : [];
-    const marks = lines.length ? lines.map((l) => {
-      const m = h("span", { class: "marker" }, h("i", { text: str(l.code).slice(0, 2) || "·" }), str(l.name));
-      const c = safeColor(l.color); if (c) m.style.setProperty("--legc", c);
-      return m;
-    }) : [h("span", { class: "marker walk" }, h("i", { text: "步" }), "步行")];
-    return h("div", { class: "txt" },
-      h("div", { class: "lines" }, ...marks),
-      (leg.text || mins) ? h("div", { class: "how" },
-        leg.text ? h("span", { class: "muted", text: str(leg.text) }) : null,
-        mins ? h("span", { class: "mins", text: `${mins} 分` }) : null) : null);
   }
   function openShow(text) {
     $("show-text").textContent = text; $("show").hidden = false;

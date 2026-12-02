@@ -311,6 +311,8 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
 
 .ride { position: relative; display: block; padding: 12px 14px; border-radius: 12px; background: var(--bg); color: var(--ink); font-size: 16px; text-decoration: none; }
 .ride.go { padding-bottom: 34px; }
+/* Use the empty space under the time column too (64px column + 12px gap), so a line and its stations fit on one row. */
+.stop .body .ride { margin-left: -76px; }
 .ride.go:active { background: var(--accent-soft); }
 .ride .txt { display: grid; gap: 8px; min-width: 0; }
 .ride .chips { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
@@ -360,7 +362,7 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
     </div>
     <div class="days" id="day-chips" role="group" aria-label="選擇哪一天"></div>
     <!--MAP:BEGIN--><div class="mode" role="group" aria-label="顯示方式"><button type="button" class="mode-b" id="mode-list" aria-pressed="true">列表</button><button type="button" class="mode-b" id="mode-map" aria-pressed="false">地圖</button></div><!--MAP:END-->
-                            <ol class="route" id="route"></ol>
+                                <ol class="route" id="route"></ol>
     <!--MAP:BEGIN--><div id="mapwrap" hidden>
       <div id="map" role="region" aria-label="當天路線地圖"></div>
       <p class="map-note" id="map-note" hidden>這裡載入不了背景地圖，只顯示路線點。要看完整地圖，按下面的「在 Google 地圖開整天路線」。</p>
@@ -368,7 +370,7 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
       <p class="empty-state" id="map-empty" hidden>這一天的地點還沒有座標。</p>
       <a class="btn" id="map-gmaps" target="_blank" rel="noopener" hidden>在 Google 地圖開整天路線</a>
     </div><!--MAP:END-->
-                          </section>
+                              </section>
 
   <section class="page" id="page-split" hidden aria-labelledby="split-h">
     <div class="section-h" style="margin-top:12px"><h2 id="split-h">分帳</h2><span class="muted" style="font-size:14px">單位：日圓 · 唯讀</span></div>

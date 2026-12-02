@@ -470,5 +470,96 @@
  ],
  "expenses": [],
  "moments": [],
- "qa": []
+ "qa": [
+  {
+   "id": "p01",
+   "q": "請問車站怎麼走？",
+   "jp": "すみません、駅はどこですか？",
+   "romaji": "Sumimasen, eki wa doko desu ka?",
+   "kind": "phrase",
+   "order": 1,
+   "createdAt": 1796180000001
+  },
+  {
+   "id": "p02",
+   "q": "這班車有停〇〇嗎？",
+   "jp": "この電車は〇〇に止まりますか？",
+   "romaji": "Kono densha wa 〇〇 ni tomarimasu ka?",
+   "kind": "phrase",
+   "order": 2,
+   "createdAt": 1796180000002
+  },
+  {
+   "id": "p03",
+   "q": "廁所在哪裡？",
+   "jp": "トイレはどこですか？",
+   "romaji": "Toire wa doko desu ka?",
+   "kind": "phrase",
+   "order": 3,
+   "createdAt": 1796180000003
+  },
+  {
+   "id": "p04",
+   "q": "三位，有位子嗎？",
+   "jp": "3人です。席はありますか？",
+   "romaji": "San-nin desu. Seki wa arimasu ka?",
+   "kind": "phrase",
+   "order": 4,
+   "createdAt": 1796180000004
+  },
+  {
+   "id": "p05",
+   "q": "請給我菜單，有中文的嗎？",
+   "jp": "メニューをください。中国語のメニューはありますか？",
+   "romaji": "Menyū o kudasai. Chūgokugo no menyū wa arimasu ka?",
+   "kind": "phrase",
+   "order": 5,
+   "createdAt": 1796180000005
+  },
+  {
+   "id": "p06",
+   "q": "我對小麥過敏，有不含小麥的料理嗎？",
+   "jp": "小麦アレルギーがあります。小麦が入っていない料理はありますか？",
+   "romaji": "Komugi arerugī ga arimasu. Komugi ga haitte inai ryōri wa arimasu ka?",
+   "kind": "phrase",
+   "order": 6,
+   "createdAt": 1796180000006
+  },
+  {
+   "id": "p07",
+   "q": "請結帳，可以分開付嗎？",
+   "jp": "お会計お願いします。別々に払えますか？",
+   "romaji": "Okaikei onegaishimasu. Betsubetsu ni haraemasu ka?",
+   "kind": "phrase",
+   "order": 7,
+   "createdAt": 1796180000007
+  },
+  {
+   "id": "p08",
+   "q": "可以刷卡嗎？",
+   "jp": "カードで払えますか？",
+   "romaji": "Kādo de haraemasu ka?",
+   "kind": "phrase",
+   "order": 8,
+   "createdAt": 1796180000008
+  },
+  {
+   "id": "p09",
+   "q": "可以免稅嗎？這是護照。",
+   "jp": "免税できますか？パスポートはこちらです。",
+   "romaji": "Menzei dekimasu ka? Pasupōto wa kochira desu.",
+   "kind": "phrase",
+   "order": 9,
+   "createdAt": 1796180000009
+  },
+  {
+   "id": "p10",
+   "q": "（計程車）請載我到這個地址。",
+   "jp": "この住所までお願いします。",
+   "romaji": "Kono jūsho made onegaishimasu.",
+   "kind": "phrase",
+   "order": 10,
+   "createdAt": 1796180000010
+  }
+ ]
 }

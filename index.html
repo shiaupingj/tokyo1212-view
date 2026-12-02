@@ -471,7 +471,7 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
       const cls = ["stop"];
       if (day.date === t && (nextIdx === -1 || i < nextIdx)) cls.push("past");
       if (i === nextIdx) cls.push("next");
-      const jp = str(s.jp); const mapQ = s.kind === "stay" ? "" : jp || str(s.name);
+      const jp = str(s.jp); const mapQ = s.kind === "stay" ? "" : jp || (s.kind === "move" ? "" : str(s.name));
       items.push(h("li", { class: cls.join(" ") },
         h("div", { class: "time", text: str(s.time) }),
         h("div", { class: "body" },

@@ -1,0 +1,326 @@
+{
+ "title": "東京 12/12–12/16",
+ "twdPerJpy": 0.21,
+ "people": [
+  {
+   "id": "shiau",
+   "name": "shiau"
+  },
+  {
+   "id": "xiuxiu",
+   "name": "xiuxiu"
+  },
+  {
+   "id": "alice",
+   "name": "alice"
+  }
+ ],
+ "days": [
+  {
+   "id": "d1",
+   "date": "2026-12-12",
+   "area": "出發・入住五反田",
+   "stops": [
+    {
+     "time": "15:00",
+     "name": "第 2 批起飛（xiuxiu、alice）：桃園 T1 → 成田 T2",
+     "kind": "move",
+     "note": "起飛為台灣時間 · 19:00 抵達成田（日本時間）"
+    },
+    {
+     "time": "16:30",
+     "name": "第 1 批起飛（shiau）：松山 T1 → 羽田 T3",
+     "kind": "move",
+     "note": "起飛為台灣時間 · 20:20 抵達羽田（日本時間）"
+    },
+    {
+     "time": "19:00",
+     "name": "第 2 批（xiuxiu、alice）抵達成田 T2 → 五反田",
+     "kind": "move",
+     "jp": "成田空港 第2ターミナル",
+     "note": "約 1.5–2 小時",
+     "rides": [
+      {
+       "lines": [
+        {
+         "name": "成田 SKY ACCESS",
+         "code": "KS",
+         "color": "#F08300"
+        },
+        {
+         "name": "都營淺草線",
+         "code": "A",
+         "color": "#E85298"
+        }
+       ],
+       "text": "Access 特急直達 → 五反田 A05",
+       "min": 100
+      },
+      {
+       "lines": [
+        {
+         "name": "Skyliner",
+         "code": "KS",
+         "color": "#1F4E9C"
+        },
+        {
+         "name": "山手線",
+         "code": "JY",
+         "color": "#80C241"
+        }
+       ],
+       "text": "或：日暮里 JY07 轉車 → 五反田 JY23",
+       "min": 90
+      }
+     ]
+    },
+    {
+     "time": "20:20",
+     "name": "第 1 批（shiau）抵達羽田 T3 → 五反田",
+     "kind": "move",
+     "jp": "羽田空港 第3ターミナル",
+     "rides": [
+      {
+       "lines": [
+        {
+         "name": "京急線",
+         "code": "KK",
+         "color": "#E5171F"
+        },
+        {
+         "name": "山手線",
+         "code": "JY",
+         "color": "#80C241"
+        }
+       ],
+       "text": "羽田 T3 KK16 → 品川 KK01 轉車 → 五反田 JY23",
+       "min": 35
+      }
+     ]
+    },
+    {
+     "time": "入住",
+     "name": "住宿",
+     "kind": "stay"
+    }
+   ]
+  },
+  {
+   "id": "d2",
+   "date": "2026-12-13",
+   "area": "六本木・幕張 吉伊卡哇聖誕市集",
+   "stops": [
+    {
+     "time": "出發",
+     "name": "住宿",
+     "kind": "stay"
+    },
+    {
+     "time": "白天",
+     "name": "21_21 DESIGN SIGHT",
+     "kind": "sight",
+     "jp": "21_21 DESIGN SIGHT",
+     "note": "10:00–17:00（週二休館） · 要買票 · 參觀約 30 分。待辦：Google Map 找寶可夢人孔蓋、查 AnyPASS",
+     "leg": {
+      "lines": [
+       {
+        "name": "山手線",
+        "code": "JY",
+        "color": "#80C241"
+       },
+       {
+        "name": "日比谷線",
+        "code": "H",
+        "color": "#B5B5AC"
+       }
+      ],
+      "text": "五反田 JY23 → 惠比壽 JY21 轉車 → 六本木 H04",
+      "min": 25
+     }
+    },
+    {
+     "time": "18:00",
+     "name": "吉伊卡哇 千葉聖誕市集",
+     "kind": "sight",
+     "jp": "ちいかわクリスマスマーケット",
+     "note": "已訂票（日時指定） · 會場：豊砂公園（AEON MALL 幕張新都心前） · 幕張豊砂站步行約 10 分 · 建議 16:45 前從六本木出發 · 回五反田約 1 小時",
+     "map": "https://www.google.com/maps/search/?api=1&query=%E8%B1%8A%E7%A0%82%E5%85%AC%E5%9C%92",
+     "leg": {
+      "lines": [
+       {
+        "name": "日比谷線",
+        "code": "H",
+        "color": "#B5B5AC"
+       },
+       {
+        "name": "京葉線",
+        "code": "JE",
+        "color": "#C9252F"
+       }
+      ],
+      "text": "六本木 H04 → 八丁堀 H12 轉京葉線 → 幕張豊砂 JE12",
+      "min": 60
+     }
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "date": "2026-12-14",
+   "area": "東京迪士尼",
+   "stops": [
+    {
+     "time": "出發",
+     "name": "住宿",
+     "kind": "stay"
+    },
+    {
+     "time": "全天",
+     "name": "東京迪士尼樂園（本館）",
+     "kind": "sight",
+     "jp": "東京ディズニーランド",
+     "note": "已訂票",
+     "leg": {
+      "lines": [
+       {
+        "name": "山手線",
+        "code": "JY",
+        "color": "#80C241"
+       },
+       {
+        "name": "京葉線",
+        "code": "JE",
+        "color": "#C9252F"
+       }
+      ],
+      "text": "五反田 → 東京 轉京葉線 → 舞濱 JE07（東京站轉乘要走約 10 分）",
+      "min": 50
+     }
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "date": "2026-12-15",
+   "area": "南青山・六本木點燈",
+   "stops": [
+    {
+     "time": "出發",
+     "name": "住宿",
+     "kind": "stay"
+    },
+    {
+     "time": "10:00",
+     "name": "根津美術館",
+     "kind": "sight",
+     "jp": "根津美術館",
+     "note": "已訂票",
+     "leg": {
+      "lines": [
+       {
+        "name": "山手線",
+        "code": "JY",
+        "color": "#80C241"
+       },
+       {
+        "name": "銀座線",
+        "code": "G",
+        "color": "#FF9500"
+       }
+      ],
+      "text": "五反田 → 澀谷 轉銀座線 → 表參道 G02，出站步行約 8 分",
+      "min": 30
+     }
+    },
+    {
+     "time": "17:00",
+     "name": "六本木櫸木坂 聖誕點燈",
+     "kind": "sight",
+     "jp": "六本木けやき坂",
+     "note": "點燈 17:00–22:00 · 約 15 分 · 附近還有 66 廣場、毛利庭園、West Walk 聖誕樹和聖誕市集，也看得到東京鐵塔",
+     "leg": {
+      "lines": [
+       {
+        "name": "銀座線",
+        "code": "G",
+        "color": "#FF9500"
+       },
+       {
+        "name": "大江戶線",
+        "code": "E",
+        "color": "#B6007A"
+       }
+      ],
+      "text": "表參道 G02 → 青山一丁目 轉大江戶線 → 六本木 E23",
+      "min": 15
+     }
+    }
+   ]
+  },
+  {
+   "id": "d5",
+   "date": "2026-12-16",
+   "area": "回台灣",
+   "stops": [
+    {
+     "time": "退房",
+     "name": "住宿",
+     "kind": "stay"
+    },
+    {
+     "time": "12:15",
+     "name": "第 1 批（shiau）：羽田 T3 → 松山 T1",
+     "kind": "move",
+     "jp": "羽田空港 第3ターミナル",
+     "note": "15:05 抵達松山（台灣時間）",
+     "rides": [
+      {
+       "lines": [
+        {
+         "name": "山手線",
+         "code": "JY",
+         "color": "#80C241"
+        },
+        {
+         "name": "京急線",
+         "code": "KK",
+         "color": "#E5171F"
+        }
+       ],
+       "text": "五反田 JY23 → 品川 轉車 → 羽田 T3 KK16",
+       "min": 35
+      }
+     ]
+    },
+    {
+     "time": "13:45",
+     "name": "第 2 批（xiuxiu、alice）：成田 T2 → 桃園 T1",
+     "kind": "move",
+     "jp": "成田空港 第2ターミナル",
+     "note": "16:50 抵達桃園（台灣時間）",
+     "rides": [
+      {
+       "lines": [
+        {
+         "name": "都營淺草線",
+         "code": "A",
+         "color": "#E85298"
+        },
+        {
+         "name": "成田 SKY ACCESS",
+         "code": "KS",
+         "color": "#F08300"
+        }
+       ],
+       "text": "五反田 A05 → Access 特急直達成田機場",
+       "min": 100
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "expenses": [],
+ "moments": [],
+ "qa": []
+}

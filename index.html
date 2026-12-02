@@ -382,7 +382,7 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
     <span class="muted" style="font-size:15px">我是</span>
     <div class="checks" id="me-chips" role="radiogroup" aria-label="我是誰"></div>
   </div>
-  <p class="hello" id="hello">選一下你是誰，分帳頁會標出你的部分。要記帳或放照片，傳給 shiau。</p>
+  <p class="hello" id="hello">選一下你是誰，分帳頁會標出你的部分。要記帳，傳給 shiau。</p>
 
   <section class="page" id="page-today" aria-labelledby="today-h">
     <div class="day-head">
@@ -509,7 +509,7 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
       lab.querySelector("input").addEventListener("change", () => { setMe(p.id); renderWho(); renderSplit(); });
       return lab;
     }));
-    if (ps.some((p) => p.id === me)) $("hello").textContent = `嗨，${nameOf(me)}。要記帳或放照片，傳給 shiau。`;
+    if (ps.some((p) => p.id === me)) $("hello").textContent = `嗨，${nameOf(me)}。要記帳，傳給 shiau。`;
   }
 
   // MAP:BEGIN

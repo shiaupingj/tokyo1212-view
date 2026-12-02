@@ -320,8 +320,6 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
 
 .ride { position: relative; display: block; padding: 12px 14px; border-radius: 12px; background: var(--bg); color: var(--ink); font-size: 16px; text-decoration: none; }
 .ride.go { padding-bottom: 34px; }
-/* Use the empty space under the time column too (64px column + 12px gap), so a line and its stations fit on one row. */
-.stop .body .ride { margin-left: -76px; }
 .ride.go:active { background: var(--accent-soft); }
 .ride .txt { display: grid; gap: 8px; min-width: 0; }
 .ride .chips { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
@@ -348,6 +346,18 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
 .pin-btn svg circle { fill: var(--surface); }
 .show .sub { margin-top: 18px; font-size: clamp(22px, 6.5vw, 34px); font-weight: 700; color: var(--muted); overflow-wrap: anywhere; }
 .go-hint { position: absolute; right: 14px; bottom: 10px; font-size: 14px; font-weight: 700; color: var(--accent); }
+/* Timeline: the time sits outside the card on the left, and a dashed line runs down to the next stop. */
+.route { gap: 0; }
+.stop { position: relative; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; padding: 0 0 14px; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.stop .time { padding-top: 12px; font-size: 21px; white-space: nowrap; }
+.stop::before { content: ""; position: absolute; left: 18px; top: 44px; bottom: 4px; border-left: 2px dashed color-mix(in srgb, var(--muted) 55%, transparent); }
+.stop:last-child::before { display: none; }
+.stop .body { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 14px; }
+.stop.next { border: 0; box-shadow: none; }
+.stop.next .body { border: 2px solid var(--accent); box-shadow: 0 6px 18px -10px var(--accent); }
+.stop.next .time { color: var(--accent); }
+.stop .ride { padding: 10px 12px; }
+.stop .ride.go { padding-bottom: 32px; }
 
 .qa li.phrase { gap: 8px; }
 .ph { display: grid; gap: 4px; min-width: 0; }
@@ -399,7 +409,7 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
       <h2 class="date" id="today-h">—</h2>
       <p class="area" id="day-area"></p>
       <!--MAP:BEGIN--><div class="mode" role="group" aria-label="顯示方式"><button type="button" class="mode-b" id="mode-list" aria-pressed="true" aria-label="列表" title="列表"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg></button><button type="button" class="mode-b" id="mode-map" aria-pressed="false" aria-label="地圖" title="地圖"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.2v13.8l6-2.2 6 2.2 6-2.2V4l-6 2.2L9 4zM9 4v13.8M15 6.2V20"/></svg></button></div><!--MAP:END-->
-                            </div>
+                                  </div>
     <div class="days" id="day-chips" role="group" aria-label="選擇哪一天"></div>
                                                             <ol class="route" id="route"></ol>
     <!--MAP:BEGIN--><div id="mapwrap" hidden>
@@ -409,7 +419,7 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
       <p class="empty-state" id="map-empty" hidden>這一天的地點還沒有座標。</p>
       <a class="btn" id="map-gmaps" target="_blank" rel="noopener" hidden>在 Google 地圖開整天路線</a>
     </div><!--MAP:END-->
-                                                                          </section>
+                                                                              </section>
 
   <section class="page" id="page-split" hidden aria-labelledby="split-h">
     <div class="section-h" style="margin-top:12px"><h2 id="split-h">分帳</h2><span class="muted" style="font-size:14px">單位：日圓 · 唯讀</span></div>
@@ -432,7 +442,7 @@ nav.tabs a[aria-current="page"] { color: var(--accent); }
     <ul class="qa" id="qa"></ul>
     <div class="empty-state" id="qa-empty" hidden>還沒有問答。</div>
     <!--MAP:BEGIN--><div id="phrases-wrap" hidden><div class="section-h"><h2>旅遊用句</h2><span class="muted" style="font-size:14px">點中文看日文</span></div><ul class="phrases" id="phrases"></ul></div><!--MAP:END-->
-                          </section>
+                              </section>
 </div>
 
 <nav class="tabs" aria-label="頁面">
